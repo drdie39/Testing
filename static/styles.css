@@ -1,0 +1,27 @@
+:root { color-scheme: dark; }
+body { font-family: Inter, Arial, sans-serif; margin: 0; background: #0e1016; color: #e8ebf5; }
+.container { max-width: 1250px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 0.25rem; }
+.subtitle { color: #adb5cb; margin-top: 0; }
+.card { background: #1a1f2b; padding: 1rem; border-radius: 10px; margin: 1rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 0.8rem; align-items: end; }
+label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem; color: #bfc8df; }
+input { background: #121722; border: 1px solid #2c3448; color: white; border-radius: 6px; padding: 0.45rem; }
+button { background: #4d79ff; border: none; padding: 0.65rem 1rem; color: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; }
+button:hover { background: #5d88ff; }
+.secondary { background: #2b3347; }
+.secondary:hover { background: #35415b; }
+.users-block { grid-column: 1 / -1; background: #131826; border: 1px solid #2e3850; border-radius: 8px; padding: 0.8rem; }
+.users-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.users-header h3 { margin: 0; }
+.users-table-head { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; color: #9db4ff; font-size: 0.85rem; margin-bottom: 0.35rem; }
+.users-list { display: grid; gap: 0.45rem; }
+.user-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 0.8rem; }
+.metric { background: #131826; border: 1px solid #2e3850; border-radius: 8px; padding: 0.65rem; }
+.metric strong { display: block; color: #9db4ff; font-size: 0.85rem; }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem; border-bottom: 1px solid #30384d; text-align: left; font-size: 0.93rem; }
+.error { color: #ff9d9d; background: #3a1515; border: 1px solid #5d2424; padding: 0.8rem; border-radius: 8px; }
+.hidden { display: none; }
