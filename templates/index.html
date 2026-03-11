@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local iRacing Stint Predictor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>iRacing Endurance Stint Predictor</h1>
+    <p class="subtitle">Plan fuel windows, stint count, and user rotation with per-user pace/fuel profiles.</p>
+
+    <section class="card">
+      <form id="predict-form" class="grid">
+        <label>Race Hours <input name="raceHours" type="number" min="0.5" step="0.5" value="24" required></label>
+        <label>Fuel Capacity (L) <input name="fuelCapacityLiters" type="number" min="1" step="0.1" value="100" required></label>
+        <label>Pit Loss (sec) <input name="pitStopLossSeconds" type="number" min="0" step="1" value="45" required></label>
+        <label>Reserve Fuel (L) <input name="reserveLiters" type="number" min="0" step="0.1" value="2" required></label>
+        <label>Max Stint (min) <input name="maxStintMinutes" type="number" min="5" step="1" value="65" required></label>
+
+        <div class="users-block">
+          <div class="users-header">
+            <h3>Users (Per-user lap/fuel profile)</h3>
+            <button id="add-user" type="button" class="secondary">Add User</button>
+          </div>
+          <div class="users-table-head">
+            <span>Name</span><span>Lap Time (sec)</span><span>Fuel Usage / Lap (L)</span><span></span>
+          </div>
+          <div id="users-list" class="users-list"></div>
+          <small>Stints rotate in this user order. Each user's lap time and fuel usage are used for their own stints.</small>
+        </div>
+
+        <button type="submit">Predict Strategy</button>
+      </form>
+    </section>
+
+    <section id="error" class="error hidden"></section>
+
+    <section id="results" class="card hidden">
+      <h2>Summary</h2>
+      <div id="summary" class="summary"></div>
+      <h3>Stint Schedule</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stint</th><th>User</th><th>Lap Time</th><th>Fuel/Lap</th><th>Laps</th><th>Start</th><th>End</th><th>Fuel Needed (L)</th><th>Refuel (L)</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
